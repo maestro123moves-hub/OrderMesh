@@ -1,6 +1,6 @@
 # ADR-0002: Modular Monolith Versus Independently Deployable Microservices
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-26
 
 ## Context

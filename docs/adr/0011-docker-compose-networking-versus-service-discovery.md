@@ -1,6 +1,6 @@
 # ADR-0011: Docker Compose Networking Versus Service Discovery Infrastructure
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-26
 
 ## Context

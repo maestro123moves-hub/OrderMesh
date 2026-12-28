@@ -8,7 +8,9 @@ This roadmap defines the incremental engineering sequence for **OrderMesh**, fro
 - [system-overview.md](../architecture/system-overview.md)
 - [service-boundaries.md](../architecture/service-boundaries.md)
 - [data-and-tenancy.md](../architecture/data-and-tenancy.md)
-- [ADR-0001 through ADR-0012](../adr/)
+- [ADR-0001 through ADR-0014](../adr/)
+- [Inventory Service Detailed Design](../design/inventory-service/README.md)
+- [Phase 2 Technology Baseline](../implementation/phase-2-technology-baseline.md)
 - [PROJECT_STATUS.md](../../PROJECT_STATUS.md)
 
 **Status constraints:**
@@ -24,8 +26,8 @@ This roadmap defines the incremental engineering sequence for **OrderMesh**, fro
 
 ```mermaid
 flowchart TD
-    P0["Phase 0: Architecture & Roadmap (Current)"]
-    P1["Phase 1: Inventory Service Design Spec"]
+    P0["Phase 0: Architecture & Roadmap (Docs Complete)"]
+    P1["Phase 1: Inventory Service Design Spec (Docs Complete; Awaiting Approval)"]
     P2["Phase 2: Repo, Build, CI & Inventory Skeleton"]
     P3["Phase 3: Core Product & Inventory + Early Security Harness"]
     P4["Phase 4: Reservations, Release & Concurrency Protection"]
@@ -66,7 +68,7 @@ flowchart TD
 
 ## 4. Phased Roadmap
 
-### Phase 0 — Architecture Foundation & Development Roadmap *(Current)*
+### Phase 0 — Architecture Foundation & Development Roadmap *(Documentation Complete; Awaiting Approval)*
 
 1. **Objective:** Establish a reviewed architectural baseline and an incremental delivery plan before writing application code.
 2. **Scope:** Architecture overview, service boundaries, data and multi-tenancy strategy, ADRs 0001–0012, development roadmap, and `PROJECT_STATUS.md`.
@@ -100,11 +102,12 @@ flowchart TD
 2. **Scope:**
    - Monorepo directory structure and coding/testing conventions.
    - Verify and pin compatible stable versions from official documentation (Java, Spring Boot, build tool, PostgreSQL, schema migration tool, Testcontainers).
-   - Confirm build tool (existing docs reference Maven/Maven Wrapper, though no formal Maven-vs-Gradle ADR exists yet).
+   - Confirm build tool (proposed in [ADR-0013](../adr/0013-build-tool-maven-versus-gradle.md) — Maven + Wrapper; awaiting approval).
+   - Confirm schema migration tool (proposed in [ADR-0014](../adr/0014-database-migration-tool-flyway-versus-liquibase.md) — Flyway; awaiting approval).
    - Initial GitHub Actions CI running clean builds and automated tests on pushes/PRs.
    - Local PostgreSQL via Docker Compose with isolated database/credentials for `Inventory Service`.
    - Minimal runnable `Inventory Service` with health check and initial schema migration execution.
-3. **Prerequisites:** Phase 1 approved; ADR-0001, ADR-0002, ADR-0003, ADR-0004 agreed; build tool and migration tool confirmed.
+3. **Prerequisites:** Phase 1 design approved; Phase 2 gating ADRs approved (`ADR-0001`, `ADR-0002`, `ADR-0003`, `ADR-0004`, `ADR-0008`, `ADR-0009`, `ADR-0011`, `ADR-0013`, `ADR-0014`). Deferred decisions (`ADR-0005`, `ADR-0006`, `ADR-0007`, `ADR-0010`, `ADR-0012`) do **not** block Phase 2.
 4. **Technology:** Java, Spring Boot, Maven Wrapper (or approved build tool wrapper), PostgreSQL, schema migration tool (e.g., Flyway — pending explicit confirmation), Docker Compose, GitHub Actions, JUnit/Testcontainers.
 5. **Implementation deliverables:** Monorepo skeleton, pinned build configuration + wrapper, initial CI workflow, local Docker Compose file for PostgreSQL, runnable `Inventory Service` skeleton, startup/health check, updated `PROJECT_STATUS.md`.
 6. **Testing strategy:** Clean reproducible build via wrapper; CI execution verification; automated integration test verifying application startup, database connectivity, and clean migration execution against a real PostgreSQL container.
@@ -390,10 +393,10 @@ The following items are **not** finalized by the existing architecture documents
 
 | Item | Current Status | Must Be Resolved Before |
 | :--- | :--- | :--- |
-| **Formal approval of ADRs 0001–0012** | All `Proposed` or `Deferred` | Phase 1 / relevant introducing phase |
-| **Build tool (Maven vs. Gradle)** | Referenced as Maven in overview/status, but **no formal ADR exists** | Phase 2 |
-| **Schema migration tool (Flyway vs. Liquibase)** | Not recorded in existing ADRs/architecture docs | Phase 2 |
-| **Exact concurrency primitive & reservation TTL** | Open between atomic conditional `UPDATE` vs. `SELECT ... FOR UPDATE` (ADR-0008) | Phase 1 / Phase 4 |
+| **Formal approval of ADRs 0001–0014** | All `Proposed` or `Deferred` | Phase 1 / relevant introducing phase |
+| **Build tool (Maven vs. Gradle)** | Proposed in [ADR-0013](../adr/0013-build-tool-maven-versus-gradle.md) (`Maven + Wrapper`) — awaiting approval | Phase 2 |
+| **Schema migration tool (Flyway vs. Liquibase)** | Proposed in [ADR-0014](../adr/0014-database-migration-tool-flyway-versus-liquibase.md) (`Flyway`) — awaiting approval | Phase 2 |
+| **Concurrency primitive, idempotency lock & reservation TTL** | Proposed (`SELECT ... FOR UPDATE`, `pg_advisory_xact_lock`, configurable TTL) — awaiting approval | Phase 4 |
 | **PostgreSQL Row-Level Security (RLS)** | Optional defense-in-depth (ADR-0009) | Phase 5 |
 | **OAuth2/OIDC Identity Provider selection** | `Deferred` (Keycloak vs. managed free-tier IdP — ADR-0010) | Phase 5 |
 | **Observability / tracing stack** | Not yet selected | Phase 8 (basic logs) / Phase 11 (full stack) |

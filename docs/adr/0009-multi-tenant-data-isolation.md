@@ -1,6 +1,6 @@
 # ADR-0009: Multi-Tenant Data Isolation
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-26
 
 ## Context

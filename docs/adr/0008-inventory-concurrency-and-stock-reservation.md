@@ -1,6 +1,6 @@
 # ADR-0008: Inventory Concurrency and Stock Reservation Strategy
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-26
 
 ## Context

@@ -1,6 +1,6 @@
 # ADR-0004: PostgreSQL Versus MongoDB Versus Polyglot Persistence
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-26
 
 ## Context

@@ -1,6 +1,6 @@
 # ADR-0012: Optional Cloud Deployment Strategy
 
-- **Status:** Deferred (local-first confirmed; cloud deployment optional and best-effort)
+- **Status:** Deferred (local-first proposed; cloud deployment optional and best-effort)
 - **Date:** 2026-12-26
 
 ## Context
